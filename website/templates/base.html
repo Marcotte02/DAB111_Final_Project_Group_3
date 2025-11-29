@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Super Bowl Data</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="logo-block">
+          <img
+            src="{{ url_for('static', filename='logos/Super_Bowl_logo.png') }}"
+            class="logo-img"
+            alt="Logo"
+          />
+          <div class="logo-text">
+            <span class="logo-title">Super Bowl Data</span>
+            <span class="logo-subtitle">by Connor Marcotte</span>
+          </div>
+        </div>
+        <nav class="main-nav">
+          <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+          <a href="{{ url_for('about') }}" class="nav-link">About</a>
+          <a href="{{ url_for('data') }}" class="nav-link">Data</a>
+          <a href="{{ url_for('search') }}" class="nav-link">Search</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div class="page-container">{% block content %}{% endblock %}</div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Super Bowl Data - DAB 111</span>
+        <span class="footer-sub">Built with Python, SQLite & Flask</span>
+      </div>
+    </footer>
+  </body>
+</html>

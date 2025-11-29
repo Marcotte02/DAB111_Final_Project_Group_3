@@ -1,0 +1,88 @@
+{% extends "base.html" %} {% block content %}
+<section class="page-header">
+  <h1>Search by Winning Team</h1>
+  <p>
+    Type part of a team name to find all Super Bowls they have won. For example:
+    <em>Patriots</em>, <em>Steelers</em>, <em>49ers</em>.
+  </p>
+</section>
+
+<section class="search-section">
+  <form method="post" class="search-form">
+    <label for="winner_name">Winning team</label>
+    <input
+      type="text"
+      id="winner_name"
+      name="winner_name"
+      value="{{ query }}"
+      placeholder="e.g. Patriots"
+    />
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</section>
+
+{% if query and not results %}
+<p class="no-results">No Super Bowls found for "{{ query }}".</p>
+{% endif %} {% if results %}
+<div class="table-wrapper">
+  <h2 class="results-title">Results for "{{ query }}"</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>SB #</th>
+        <th>Winner</th>
+        <th>Pts</th>
+        <th>Loser</th>
+        <th>Pts</th>
+        <th>MVP</th>
+        <th>Stadium</th>
+        <th>City</th>
+        <th>State</th>
+        <th>Date</th>
+        <th>Network</th>
+        <th>Avg Viewers</th>
+        <th>Total Viewers</th>
+        <th>HH Rating</th>
+        <th>HH Share</th>
+        <th>Ad Cost (USD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in results %}
+      <tr>
+        <td>{{ row["super_bowl_number"] }}</td>
+        <td class="team-cell">
+          <img
+            src="{{ logo_filename(row['winner'], row['super_bowl_number']) }}"
+            class="team-logo"
+            alt="logo"
+          />
+          {{ row["winner"] }}
+        </td>
+        <td>{{ row["winner_pts"] }}</td>
+        <td class="team-cell">
+          <img
+            src="{{ logo_filename(row['loser'], row['super_bowl_number']) }}"
+            class="team-logo"
+            alt="logo"
+          />
+          {{ row["loser"] }}
+        </td>
+        <td>{{ row["loser_pts"] }}</td>
+        <td>{{ row["mvp"] }}</td>
+        <td>{{ row["stadium"] }}</td>
+        <td>{{ row["city"] }}</td>
+        <td>{{ row["state"] }}</td>
+        <td>{{ row["date"] }}</td>
+        <td>{{ row["network"] }}</td>
+        <td>{{ row["average_viewers"] }}</td>
+        <td>{{ row["total_viewers"] }}</td>
+        <td>{{ row["household_rating"] }}</td>
+        <td>{{ row["household_share"] }}</td>
+        <td>{{ row["ad_cost_usd"] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %} {% endblock %}

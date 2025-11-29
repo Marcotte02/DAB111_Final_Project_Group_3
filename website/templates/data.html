@@ -1,0 +1,71 @@
+{% extends "base.html" %} {% block content %}
+<section class="page-header">
+  <h1>Super Bowl Data</h1>
+  <p>
+    Below is a sample of the Super Bowl records stored in the SQLite database.
+    Use the search page to filter by winning team.
+  </p>
+  <p><em>*Players with + indicate Hall of Famer</em></p>
+</section>
+
+<div class="table-wrapper">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>SB #</th>
+        <th>Winner</th>
+        <th>Pts</th>
+        <th>Loser</th>
+        <th>Pts</th>
+        <th>MVP</th>
+        <th>Stadium</th>
+        <th>City</th>
+        <th>State</th>
+        <th>Date</th>
+        <th>Network</th>
+        <th>Avg Viewers</th>
+        <th>Total Viewers</th>
+        <th>HH Rating</th>
+        <th>HH Share</th>
+        <th>Ad Cost (USD)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row["super_bowl_number"] }}</td>
+        <td class="team-cell">
+          <img
+            src="{{ logo_filename(row['winner'], row['super_bowl_number']) }}"
+            class="team-logo"
+            alt="logo"
+          />
+          {{ row["winner"] }}
+        </td>
+        <td>{{ row["winner_pts"] }}</td>
+        <td class="team-cell">
+          <img
+            src="{{ logo_filename(row['loser'], row['super_bowl_number']) }}"
+            class="team-logo"
+            alt="logo"
+          />
+          {{ row["loser"] }}
+        </td>
+        <td>{{ row["loser_pts"] }}</td>
+        <td>{{ row["mvp"] }}</td>
+        <td>{{ row["stadium"] }}</td>
+        <td>{{ row["city"] }}</td>
+        <td>{{ row["state"] }}</td>
+        <td>{{ row["date"] }}</td>
+        <td>{{ row["network"] }}</td>
+        <td>{{ row["average_viewers"] | comma }}</td>
+        <td>{{ row["total_viewers"] | comma }}</td>
+        <td>{{ row["household_rating"] }}</td>
+        <td>{{ row["household_share"] }}</td>
+        <td>{{ row["ad_cost_usd"] | comma }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

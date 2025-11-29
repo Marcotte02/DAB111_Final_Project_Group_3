@@ -1,0 +1,84 @@
+{% extends "base.html" %} {% block content %}
+
+<section class="page-header">
+  <h1>About the Super Bowl Database</h1>
+  <p>
+    This project brings together data from multiple public Super Bowl datasets,
+    combines them into a clean SQLite database, and displays them using a
+    Flask-powered website. Below is an overview of where the data came from and
+    what variables are included.
+  </p>
+</section>
+
+<section class="content-main">
+  <div class="info-section">
+    <h2>Data Source</h2>
+    <p>
+      The dataset used for this project contains information about past Super
+      Bowls, including teams, scores, MVPs, stadiums, TV networks, and audience
+      statistics. It was created by merging two publicly available datasets on
+      Kaggle:
+    </p>
+
+    <ul class="cleaning-list">
+      <li>
+        <a
+          href="https://www.kaggle.com/datasets/timoboz/superbowl-history-1967-2020"
+        >
+          Super Bowl History 1967–2020
+        </a>
+        – Created by Timo Bozsolik
+      </li>
+
+      <li>
+        <a
+          href="https://www.kaggle.com/datasets/mattop/super-bowl-television-ratings"
+        >
+          Super Bowl Television Ratings
+        </a>
+        – Created by Matt Op
+      </li>
+    </ul>
+  </div>
+
+  <div class="info-section" style="margin-top: 30px">
+    <h2>Variables</h2>
+    <p>The dataset includes the following variables:</p>
+
+    <ul class="cleaning-list">
+      <li>
+        <strong>super_bowl_number</strong> – Number of the Super Bowl (e.g., 1,
+        2, 3, ...).
+      </li>
+      <li><strong>winner</strong> – Name of the team that won the game.</li>
+      <li><strong>winner_pts</strong> – Points scored by the winning team.</li>
+      <li><strong>loser</strong> – Name of the team that lost the game.</li>
+      <li><strong>loser_pts</strong> – Points scored by the losing team.</li>
+      <li><strong>mvp</strong> – Player who was named Most Valuable Player.</li>
+      <li><strong>stadium</strong> – Stadium where the game was played.</li>
+      <li><strong>city</strong> – City where the game took place.</li>
+      <li><strong>state</strong> – State where the game took place.</li>
+      <li><strong>date</strong> – Date when the game was played.</li>
+      <li><strong>network</strong> – TV network that broadcast the game.</li>
+      <li>
+        <strong>average_viewers</strong> – Average number of viewers who watched
+        the game.
+      </li>
+      <li>
+        <strong>total_viewers</strong> – Total number of viewers across the full
+        broadcast.
+      </li>
+      <li><strong>household_rating</strong> – TV rating across households.</li>
+      <li>
+        <strong>household_share</strong> – Percentage of households watching out
+        of those with TVs on.
+      </li>
+      <li>
+        <strong>ad_cost_usd</strong> – Cost (in USD) of a 30-second TV ad during
+        that Super Bowl.
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% endblock %}

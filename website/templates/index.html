@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block content %}
+<section class="center-hero">
+  <h1>Super Bowl Analytics</h1>
+  <p>
+    Explore every Super Bowl in one place. Winners, scores, MVPs, stadiums, TV
+    audiences, and the rising cost of a 30-second ad spot. All powered by a
+    SQLite database and a Flask web app.
+  </p>
+
+  <div class="hero-actions">
+    <a href="{{ url_for('data') }}" class="btn btn-primary">View Dataset</a>
+    <a href="{{ url_for('about') }}" class="btn btn-primary"
+      >Learn About the Data</a
+    >
+  </div>
+</section>
+{% endblock %}
